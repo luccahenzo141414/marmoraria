@@ -36,3 +36,9 @@ Na raiz do projeto, execute `python -m http.server 8000` e abra http://localhost
 - Validar navegação por teclado, FAQ, galeria, vídeo, contraste e layouts mobile/desktop.
 - Medir Lighthouse e validar indexação e configuração de segurança da hospedagem.
 - Não mesclar na main sem aprovação.
+
+## Revisão da versão 2.0
+
+A abertura mostra a cozinha com ilha. As quatro obras do acervo têm legendas descritivas e abrem em uma galeria ampliada. Use os botões ou as setas do teclado para mudar de foto e Escape para voltar. Sem JavaScript, cada link abre a fotografia original. Para ampliar o acervo, acrescente um item à lista de projetos com a foto autorizada, a descrição visual e a legenda.
+
+O Chrome foi testado localmente em 320, 375, 390, 430, 768, 1024, 1280 e 1440 px, com movimento reduzido. Foram conferidos largura da página, destinos internos, número nos links de WhatsApp, abertura do menu, FAQ, troca de foto e retorno do foco. O Instagram não estava acessível para importação. Nenhuma foto adicional foi incorporada. A entrega de mensagens, a indexação e as métricas de produção dependem do ambiente publicado.

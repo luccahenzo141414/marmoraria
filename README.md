@@ -14,6 +14,14 @@ Na raiz do projeto, execute `python -m http.server 8000` e abra http://localhost
 - Contagem acessível dinâmica do carrossel.
 - Vídeo com reprodução manual, capa provisória de projeto existente e preload none.
 
+## Fase 2 — Animações
+
+- Entrada discreta, uma vez por bloco, via IntersectionObserver e CSS.
+- Conteúdo visível por padrão, sem JavaScript ou com movimento reduzido.
+- Removidos cálculos contínuos de opacidade e deslocamento, CSS injetado e classes antigas.
+- A navegação ativa continua atualizada no requestAnimationFrame.
+- Validar a nova aparência e o desempenho em navegadores antes de publicar.
+
 ## Antes de publicar
 
 - Confirmar telefone, foto de capa e dados comerciais com o cliente.

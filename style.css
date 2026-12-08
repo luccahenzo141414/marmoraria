@@ -1195,55 +1195,23 @@ section {
     text-align: center;
 }
 
-/* ANIMAÇÃO DE ROLAGEM
-   As classes são ativadas pelo JavaScript.
-   Sem JavaScript, o conteúdo permanece visível.
-*/
-
-.fade-in.scroll-reveal {
-    --reveal-y: 42px;
-    --hover-y: 0px;
-
-    opacity: 0;
-
-    transform:
-        translate3d(
-            0,
-            calc(var(--reveal-y) + var(--hover-y)),
-            0
-        );
-
-    transition:
-        opacity 0.65s ease,
-        transform 0.85s var(--ease-fluid),
-        box-shadow 0.35s ease;
+/* ANIMAÇÃO DE ENTRADA: o conteúdo permanece visível por padrão. */
+@keyframes neves-enter {
+    from { opacity: 0.85; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.fade-in.scroll-reveal.saiu-por-cima {
-    --reveal-y: -42px;
-}
-
-.fade-in.scroll-reveal.esta-visivel {
-    --reveal-y: 0px;
-
-    opacity: 1;
-}
-
-/* Conteúdo focado pelo teclado continua visível. */
-.fade-in.scroll-reveal:focus-within {
-    --reveal-y: 0px;
-
-    opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+    .fade-in.reveal-enter:not(:focus-within) {
+        animation: neves-enter 420ms var(--ease-fluid);
+    }
 }
 
 @media (hover: hover) {
-    .sobre-box.esta-visivel:hover,
-    .servico-card.esta-visivel:hover,
-    .beneficios-card.esta-visivel:hover,
-    .depoimento-card.esta-visivel:hover,
-    .contato-card.esta-visivel:hover {
-        --hover-y: -5px;
-
+    .sobre-box:hover,
+    .servico-card:hover,
+    .beneficios-card:hover,
+    .contato-card:hover {
         box-shadow: var(--shadow-md);
     }
 }
@@ -1516,12 +1484,6 @@ section {
         transition: none !important;
     }
 
-    .fade-in.scroll-reveal,
-    .fade-in.scroll-reveal.saiu-por-cima,
-    .fade-in.scroll-reveal.esta-visivel {
-        opacity: 1;
-        transform: none;
-    }
 }
 /* IDENTIDADE VISUAL: AZUL E DOURADO */
 .header {
@@ -1576,12 +1538,3 @@ section {
 }
 .section-header .section-title::after { margin-inline: auto; }
 .footer { border-top: 4px solid var(--cor-secundaria); }
-.fade-in.scroll-reveal {
-    transition: opacity .65s ease var(--reveal-delay, 0ms),
-                transform .85s var(--ease-fluid) var(--reveal-delay, 0ms),
-                box-shadow .35s ease;
-}
-.fade-in.scroll-reveal:not(.esta-visivel) { transition-delay: 0ms; }
-@media (prefers-reduced-motion: reduce) {
-    .fade-in.scroll-reveal { opacity: 1; transform: none; transition: none; }
-}

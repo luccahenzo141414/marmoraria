@@ -22,9 +22,17 @@ Na raiz do projeto, execute `python -m http.server 8000` e abra http://localhost
 - A navegação ativa continua atualizada no requestAnimationFrame.
 - Validar a nova aparência e o desempenho em navegadores antes de publicar.
 
+## Fase 3 — Portfólio e apresentação
+
+- Abertura com oferta principal e localização mais claras; paleta azul e dourado preservada.
+- Galeria responsiva com quatro imagens existentes, links para ampliação e acesso por teclado.
+- Removida a rotação automática e suas dependências de JavaScript.
+- Não foram atribuídos materiais ou tipos de ambiente sem confirmação das fotos pelo cliente.
+- Projeto exclusivamente institucional, sem agente de IA.
+
 ## Antes de publicar
 
 - Confirmar telefone, foto de capa e dados comerciais com o cliente.
-- Validar navegação por teclado, FAQ, carrossel, vídeo, contraste e layouts mobile/desktop.
+- Validar navegação por teclado, FAQ, galeria, vídeo, contraste e layouts mobile/desktop.
 - Medir Lighthouse e validar indexação e configuração de segurança da hospedagem.
 - Não mesclar na main sem aprovação.

@@ -28,7 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.setAttribute('aria-label', 'Abrir menu');
 
         document.body.classList.remove('menu-open');
-        document.body.style.overflow = '';
 
         if (devolverFoco) menuToggle.focus();
     }
@@ -47,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
             aberto ? 'Fechar menu' : 'Abrir menu'
         );
 
-        document.body.style.overflow = aberto ? 'hidden' : '';
+        document.body.classList.toggle('menu-open', aberto);
     });
 
     navLinks.forEach(link => {
@@ -67,44 +66,6 @@ document.addEventListener('DOMContentLoaded', () => {
         .addEventListener('change', event => {
             if (event.matches) fecharMenu();
         });
-
-    /* ========================================
-       NAVEGAÇÃO SUAVE
-    ======================================== */
-
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', event => {
-            const href = link.getAttribute('href');
-
-            if (!href || href === '#') return;
-
-            let id;
-
-            try {
-                id = decodeURIComponent(href.slice(1));
-            } catch {
-                return;
-            }
-
-            const target = document.getElementById(id);
-
-            if (!target) return;
-
-            event.preventDefault();
-            fecharMenu();
-
-            const top =
-                target.getBoundingClientRect().top +
-                window.scrollY -
-                (header?.offsetHeight || 0) -
-                12;
-
-            window.scrollTo({
-                top: Math.max(0, top),
-                behavior: reducedMotion.matches ? 'auto' : 'smooth'
-            });
-        });
-    });
 
     /* ========================================
        PERGUNTAS FREQUENTES
@@ -271,7 +232,6 @@ document.addEventListener('DOMContentLoaded', () => {
         '.servico-card',
         '.projetos-carrossel',
         '.beneficios-card',
-        '.depoimento-card',
         '.faq-item',
         '.contato-info',
         '.contato-card',
@@ -622,6 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 slides.forEach((slide, position) => {
                     const active = position === index;
 
+                    slide.setAttribute('aria-label', `${position + 1} de ${slides.length}`);
                     slide.setAttribute('aria-hidden', String(!active));
                     slide.toggleAttribute('inert', !active);
                 });

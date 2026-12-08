@@ -100,7 +100,6 @@ button:focus-visible,
 
 section {
     padding: 5.5rem 0;
-    scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 .skip-link {

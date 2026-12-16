@@ -61,7 +61,7 @@
         Menu
       </button>
       <nav id="nav">
-        <a href="#pedra">Da pedra à obra</a><a href="#materiais">Simulador</a
+        <a href="#pedra">Da pedra à bancada</a><a href="#materiais">Simulador</a
         ><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a
         ><a href="#contato">Contato</a>
       </nav>
@@ -89,62 +89,66 @@
           />
         </div>
         <div class="rail">
-          <a href="#pedra">↓ &nbsp; Da pedra ao ambiente</a
+          <a href="#pedra">↓ &nbsp; Da pedra à bancada</a
           ><button id="motion" hidden>Pausar movimento</button>
         </div>
       </section>
-      <section id="pedra" class="wrap">
-        <div class="story-image">
-          <img
-            src="/noturno.webp"
-            alt="Mármore escuro com veios brancos"
-            loading="lazy"
-          />
-          <img
-            src="/rosado.webp"
-            alt="Detalhe dos grãos de granito rosado"
-            loading="lazy"
-          />
-          <img
-            src="/assets/imagem-2-neves.jpg"
-            alt="Acabamento dos degraus da escada"
-            loading="lazy"
-          />
-          <img
-            src="/assets/imagem-3-neves.jpg"
-            alt="Veios iluminados na bancada de lavabo"
-            loading="lazy"
-          />
-        </div>
-        <div class="steps">
-          <p class="tag">Da pedra ao ambiente</p>
-          <article>
-            <h2>O desenho natural.</h2>
-            <p>
-              Veios, pontos e variações de cor dão à pedra um desenho próprio.
-            </p>
-          </article>
-          <article>
-            <h2>A escolha.</h2>
-            <p>
-              Compare os tons da pedra com a luz, a madeira e os metais do seu
-              ambiente.
-            </p>
-          </article>
-          <article>
-            <h2>O acabamento.</h2>
-            <p>
-              O perfil da borda e o encontro entre as peças mudam a leitura de
-              uma bancada.
-            </p>
-          </article>
-          <article>
-            <h2>A obra pronta.</h2>
-            <p>
-              No lavabo, a iluminação revela os veios da bancada e destaca o
-              contorno da cuba.
-            </p>
-          </article>
+      <section id="pedra" aria-label="Da pedra à bancada">
+        <div class="journey">
+          <div class="narrative">
+            <p class="tag">Da pedra à bancada</p>
+            <div class="chapter">
+              <h2>Pedra <em>bruta.</em></h2>
+              <p>
+                Antes do primeiro corte, os veios já desenham o caminho que vão
+                percorrer na bancada.
+              </p>
+            </div>
+            <div class="chapter" hidden>
+              <h2>O <em>corte.</em></h2>
+              <p>
+                O bloco ganha faces retas. A posição do corte define qual parte
+                do desenho fica à vista.
+              </p>
+            </div>
+            <div class="chapter" hidden>
+              <h2>O <em>polimento.</em></h2>
+              <p>
+                A superfície fica lisa e começa a refletir a luz. Os veios
+                aparecem por toda a extensão do tampo.
+              </p>
+            </div>
+            <div class="chapter" hidden>
+              <h2>Na <em>cozinha.</em></h2>
+              <p>
+                O mármore escuro encontra a madeira, o azul dos armários e o
+                dourado dos metais.
+              </p>
+            </div>
+          </div>
+          <div class="process" aria-hidden="true">
+            <img loading="lazy" alt="" src="/etapa-0.webp" />
+            <img loading="lazy" alt="" src="/etapa-1.webp" hidden />
+            <img loading="lazy" alt="" src="/etapa-2.webp" hidden />
+            <img loading="lazy" alt="" src="/etapa-3.webp" hidden />
+          </div>
+          <div class="timeline" hidden>
+            <div class="guidance">
+              <span class="wheel">↓ &nbsp; Role para transformar</span
+              ><span class="tap">Escolha uma etapa</span
+              ><a href="#materiais">Ir ao simulador ↘</a>
+            </div>
+            <div
+              class="track"
+              role="group"
+              aria-label="Etapas da transformação"
+            >
+              <button><span>01</span> Bloco</button
+              ><button><span>02</span> Corte</button
+              ><button><span>03</span> Polimento</button
+              ><button><span>04</span> Cozinha</button>
+            </div>
+          </div>
         </div>
       </section>
       <section id="materiais" class="wrap">

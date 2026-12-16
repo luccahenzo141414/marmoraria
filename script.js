@@ -69,21 +69,87 @@ const loader = new IntersectionObserver(
   { rootMargin: "250px" },
 );
 all(".stage").forEach((el) => loader.observe(el));
-const storyPhotos = all(".story-image img");
-const chapters = all(".steps article");
-function updateStory() {
-  const chapter = chapters.findLastIndex(
-    (el) => el.getBoundingClientRect().top < innerHeight * 0.54,
-  );
-  const index = Math.max(0, chapter);
-  storyPhotos.forEach((image, i) =>
-    image.classList.toggle("current", i === index),
-  );
-  chapters.forEach((el, i) => el.classList.toggle("current", i === index));
+const story = $("#pedra"),
+  panel = $(".journey"),
+  frame = $(".process");
+const buttons = all(".timeline button"),
+  stages = all(".chapter");
+const stops = [0, 0.39, 0.62, 1];
+let renderJourney,
+  requested = false,
+  frameId,
+  active = -1;
+const clamp = (v) => Math.min(1, Math.max(0, v));
+function chapter(index) {
+  if (index === active) return;
+  active = index;
+  stages.forEach((el, i) => {
+    el.hidden = i !== index;
+    buttons[i].setAttribute("aria-pressed", String(i === index));
+  });
+  all(".process img").forEach((el, i) => {
+    el.hidden = i !== index;
+  });
 }
-updateStory();
-window.addEventListener("scroll", updateStory, { passive: true });
-window.addEventListener("resize", updateStory);
+function readStory() {
+  frameId = 0;
+  if (state.paused) return;
+  const rect = story.getBoundingClientRect();
+  if (rect.top > innerHeight + 360 || rect.bottom < -360) return;
+  const range = rect.height - panel.offsetHeight;
+  if (range <= 0) return;
+  const t = clamp(
+    (($("header").offsetHeight - rect.top) / range) * 1.12 - 0.04,
+  );
+  chapter(t < 0.24 ? 0 : t < 0.51 ? 1 : t < 0.79 ? 2 : 3);
+  story.style.setProperty("--progress", t);
+  if (!requested && !navigator.connection?.saveData) {
+    requested = true;
+    if (!document.createElement("canvas").getContext("webgl2")) return;
+    import("./journey.js")
+      .then(({ createJourney }) => createJourney(frame))
+      .then((draw) => {
+        renderJourney = draw;
+        queueStory();
+      })
+      .catch(() => frame.classList.remove("live"));
+  }
+  renderJourney?.(t);
+}
+function queueStory() {
+  if (!frameId) frameId = requestAnimationFrame(readStory);
+}
+function setStoryMode() {
+  story.classList.toggle("scrub", !state.paused);
+  if (state.paused) {
+    chapter(Math.max(0, active));
+    story.style.setProperty("--progress", stops[active]);
+  } else queueStory();
+}
+buttons.forEach(
+  (button, i) =>
+    (button.onclick = () => {
+      if (state.paused) {
+        chapter(i);
+        story.style.setProperty("--progress", stops[i]);
+        return;
+      }
+      const top =
+        scrollY + story.getBoundingClientRect().top - $("header").offsetHeight;
+      scrollTo({
+        top:
+          top +
+          ((story.offsetHeight - panel.offsetHeight) * (stops[i] + 0.04)) /
+            1.12,
+        behavior: "smooth",
+      });
+    }),
+);
+$(".timeline").hidden = false;
+window.addEventListener("scroll", queueStory, { passive: true });
+window.addEventListener("resize", queueStory);
+window.addEventListener("load", queueStory);
+new ResizeObserver(queueStory).observe(panel);
 let motion;
 function animate() {
   motion?.revert();
@@ -93,6 +159,7 @@ function animate() {
     ? "Ativar movimento"
     : "Pausar movimento";
   document.body.classList.toggle("paused", state.paused);
+  setStoryMode();
   heroUpdate?.();
   modelUpdate?.();
   if (state.paused) return;
@@ -108,21 +175,7 @@ function animate() {
       { y: 18, clipPath: "inset(0 0 20% 0)" },
       { y: 0, clipPath: "inset(0 0 -10% 0)", duration: 1, ease: "power3.out" },
     );
-    gsap.fromTo(
-      ".story-image img",
-      { scale: 1.18 },
-      {
-        scale: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#pedra",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      },
-    );
-    all("article,.gallery,video").forEach((el) =>
+    all(".gallery,video").forEach((el) =>
       gsap.from(el, {
         clipPath: "inset(0 0 40% 0)",
         y: 18,

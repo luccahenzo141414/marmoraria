@@ -290,24 +290,31 @@ footer {
   transform: scale(1.38);
 }
 .choices {
-  margin: 1.8rem 0;
-  justify-content: start;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.5rem 0;
+  gap: 0.55rem;
 }
 .choices button {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 8px;
-  border: 1px solid #ffffff60;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.3rem 0.3rem 0.55rem;
+  border: 1px solid #ffffff55;
+  font-size: 0.8rem;
+  align-self: stretch;
+  height: 100%;
 }
-.choices button:before {
-  content: "";
-  width: 34px;
-  height: 34px;
-  background: url("/marmore.webp") center/cover;
+.choices img {
+  width: 100%;
+  height: clamp(54px, 5.7vw, 115px);
+  object-fit: cover;
+  display: block;
 }
-.choices button + button:before {
-  background-image: url("/granito.webp");
+.choices button:hover {
+  background: #ffffff10;
+}
+.choices button[aria-pressed="true"] {
+  color: var(--gold);
 }
 .choices [aria-pressed="true"] {
   border-color: var(--gold);
@@ -588,4 +595,139 @@ html:has(.paused) {
 }
 #inicio .rail button {
   min-width: 44px;
+}
+
+.story-image img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+.story-image img.current,
+.story-image img:first-child:not(:has(~ .current)) {
+  opacity: 1;
+}
+.steps article {
+  transition: border-color 0.4s;
+}
+.steps article.current {
+  border-top: 1px solid #a78624;
+}
+.stage.ready canvas {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.stage.ready canvas:active {
+  cursor: grabbing;
+}
+.stage.ready canvas:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+.stage.ready:after {
+  content: "↔  Arraste para girar";
+  position: absolute;
+  bottom: 0.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  letter-spacing: 0.06em;
+  font-size: 0.74rem;
+  pointer-events: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #101418;
+}
+#model.ready:after {
+  color: var(--ink);
+  text-shadow: 0 1px 3px white;
+}
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1vw;
+  margin-top: 1rem;
+}
+.thumbnails button {
+  border-bottom: 3px solid transparent;
+  padding-bottom: 4px;
+}
+.thumbnails [aria-pressed="true"] {
+  border-color: #125c94;
+}
+.thumbnails img {
+  width: 100%;
+  height: clamp(60px, 8vw, 135px);
+  object-fit: cover;
+  display: block;
+  opacity: 0.68;
+  transition: opacity 0.35s;
+}
+.thumbnails button:hover img,
+.thumbnails [aria-pressed="true"] img {
+  opacity: 1;
+}
+.credits {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+}
+@media (max-width: 800px) {
+  #stone {
+    margin-bottom: 1rem;
+  }
+  #pedra {
+    display: block;
+  }
+  .story-image {
+    position: sticky;
+    top: 66px;
+    height: 33svh;
+    z-index: 1;
+    background: var(--paper);
+    margin-bottom: 1.5rem;
+  }
+  .steps article {
+    padding: 2rem 0;
+  }
+  .choices button {
+    font-size: 0.76rem;
+  }
+  .stage.ready:after {
+    bottom: 0;
+  }
+}
+@media (min-width: 801px) {
+  #stone {
+    height: 86%;
+  }
+}
+@media (max-width: 800px) {
+  #materiais {
+    gap: 0;
+    padding-block: 2.5rem;
+  }
+  #materiais > div:first-child {
+    display: contents;
+  }
+  #materiais .choices {
+    margin: 1.2rem 0;
+  }
+  #materiais h2 + p {
+    margin-top: 0.8rem;
+  }
+  #materiais #detail,
+  #materiais small,
+  #materiais #quote {
+    order: 1;
+  }
+  #detail {
+    margin-top: 1.25rem;
+  }
+  #quote {
+    justify-self: start;
+    margin-top: 1.2rem;
+  }
+  #model {
+    max-height: 42svh;
+    width: 100%;
+  }
 }

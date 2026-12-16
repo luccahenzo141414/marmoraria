@@ -96,6 +96,21 @@
       <section id="pedra" class="wrap">
         <div class="story-image">
           <img
+            src="/noturno.webp"
+            alt="Mármore escuro com veios brancos"
+            loading="lazy"
+          />
+          <img
+            src="/rosado.webp"
+            alt="Detalhe dos grãos de granito rosado"
+            loading="lazy"
+          />
+          <img
+            src="/assets/imagem-2-neves.jpg"
+            alt="Acabamento dos degraus da escada"
+            loading="lazy"
+          />
+          <img
             src="/assets/imagem-3-neves.jpg"
             alt="Veios iluminados na bancada de lavabo"
             loading="lazy"
@@ -140,18 +155,54 @@
             Compare os materiais na peça ou veja como ficam na ilha de uma
             cozinha.
           </p>
-          <div class="choices" hidden>
-            <button data-material="marmore" aria-pressed="true">Mármore</button
-            ><button data-material="granito" aria-pressed="false">
-              Granito
+          <div
+            class="choices"
+            hidden
+            aria-label="Amostras de pedra"
+            role="group"
+          >
+            <button
+              data-material="marmore"
+              data-description="Veios cinza suaves sobre fundo branco."
+              aria-pressed="true"
+            >
+              <img src="/marmore.webp" loading="lazy" alt="" />Mármore claro
+            </button>
+            <button
+              data-material="noturno"
+              data-description="Veios claros e irregulares em contraste com a base escura."
+              aria-pressed="false"
+            >
+              <img src="/noturno.webp" loading="lazy" alt="" />Mármore escuro
+            </button>
+            <button
+              data-material="granito"
+              data-description="Fundo escuro com grãos claros."
+              aria-pressed="false"
+            >
+              <img src="/granito.webp" loading="lazy" alt="" />Granito escuro
+            </button>
+            <button
+              data-material="cinza"
+              data-description="Grãos pretos e cinza sobre uma base clara."
+              aria-pressed="false"
+            >
+              <img src="/cinza.webp" loading="lazy" alt="" />Granito cinza
+            </button>
+            <button
+              data-material="rosado"
+              data-description="Tons de rosa entre cristais claros e escuros."
+              aria-pressed="false"
+            >
+              <img src="/rosado.webp" loading="lazy" alt="" />Granito rosado
             </button>
           </div>
           <p id="detail" aria-live="polite">
-            Mármore · Fundo claro com veios em cinza.
+            Mármore claro · Veios cinza suaves sobre fundo branco.
           </p>
           <small
-            >Simulação ilustrativa. Consulte a equipe para confirmar as pedras
-            disponíveis.</small
+            >Imagens de referência e simulações. Consulte a equipe para
+            confirmar as pedras disponíveis.</small
           >
           <a class="cta" id="quote" href="https://wa.me/5511952370448"
             >Consultar mármore ↗</a
@@ -280,6 +331,39 @@
         >
         <p>Consulte os horários pelo WhatsApp.</p>
         <a href="https://www.instagram.com/marmoraria_neves/">Instagram ↗</a>
+        <details class="credits">
+          <summary>Créditos das pedras</summary>
+          <p>
+            Fotografias recortadas, comprimidas e aplicadas às simulações sob
+            <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a
+            >.
+          </p>
+          <p>
+            James St. John ·
+            <a
+              href="https://commons.wikimedia.org/wiki/File:White_Carrara_Marble_(Apuan_Marble_Formation%2C_Tertiary_metamorphism_of_Jurassic_limestones%3B_Carbonera_Quarry%2C_Tuscany%2C_Italy)_(14618707748).jpg"
+              >Mármore claro</a
+            >
+            ·
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Granite_(cut_%26_polished_surface).jpg"
+              >Granito cinza</a
+            >
+            ·
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Granite_18_(48674314337).jpg"
+              >Granito rosado</a
+            >
+          </p>
+          <p>
+            Thomas Quine ·
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Texture_of_black_and_white_rippled_marble_6_(41512824290).jpg"
+              >Mármore escuro</a
+            >
+          </p>
+          <p>Granito escuro · Textura ilustrativa gerada por computador.</p>
+        </details>
       </address>
     </footer>
   </body>

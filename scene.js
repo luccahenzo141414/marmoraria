@@ -51,31 +51,26 @@ export async function start(root, state) {
   }
   const sample = new T.Group();
   group.add(sample);
+  const slabs = [];
+  const dark = hero
+    ? new T.MeshStandardMaterial({ map: await load("noturno"), roughness: 0.2 })
+    : null;
   if (hero) {
     for (let i = -1; i <= 1; i++) {
       const slab = block(
         sample,
-        rock,
-        2.75,
-        3.45,
-        0.42,
-        i * 0.32,
-        i * 0.18,
-        -i * 0.89,
+        i === 0 ? dark : rock,
+        2.72,
+        3.36,
+        0.38,
+        i * 0.24,
+        i * 0.13,
+        -i * 0.85,
       );
-      slab.rotation.y = i * 0.09;
-      block(
-        sample,
-        brass,
-        2.71,
-        3.41,
-        0.042,
-        i * 0.32,
-        i * 0.18,
-        -i * 0.89 - 0.23,
-      ).rotation.y = i * 0.09;
+      slab.rotation.y = i * 0.07;
+      slabs.push(slab);
     }
-    sample.rotation.z = -0.25;
+    sample.rotation.z = -0.21;
   } else {
     block(sample, rock, 3.2, 2.48, 0.35, 0, 0, 0);
   }
@@ -95,35 +90,57 @@ export async function start(root, state) {
     block(kitchen, brass, 0.065, 0.07, 0.47, -0.7, 1.2, -0.2);
     block(kitchen, brass, 0.065, 0.16, 0.065, -0.7, 1.14, 0.02);
   }
-  const pointer = { x: 0, y: 0 };
+  const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
+  canvas.setAttribute("role", "group");
+  canvas.setAttribute(
+    "aria-label",
+    (hero ? "Lâminas de mármore" : "Simulador de pedra") +
+      " em 3D. Arraste ou use as setas direita e esquerda para girar. Home volta ao início.",
+  );
+  let drag = null;
+  let manual = 0;
+  let spin = 0;
+  let previous = 0;
+  let resumeAt = 0;
+  let pointerY = 0;
   let frame,
     visible = false,
     lost = false,
-    angle = 0,
     distance = 9;
   function render() {
     if (lost || !visible || document.hidden) return;
+    const now = performance.now();
+    const delta = previous ? Math.min((now - previous) / 1000, 0.08) : 0;
+    previous = now;
     const moving = hero && !state.paused;
-    if (moving) angle = performance.now() * 0.00034;
-    const sway = moving ? Math.sin(angle) * 0.105 + pointer.x * 0.13 : 0;
+    if (moving && !drag && now > resumeAt) spin -= (delta * Math.PI) / 10;
+    const progress = hero ? state.scroll : 0;
     sample.visible = hero || state.piece;
     kitchen.visible = !sample.visible;
-    group.rotation.y = hero ? -0.59 + sway + state.scroll * 0.52 : -0.52;
+    group.rotation.y = (hero ? -0.59 : -0.52) + manual + spin - progress * 1.35;
     group.rotation.x = hero
-      ? 0.28 + pointer.y * 0.1
+      ? 0.24 + pointerY * 0.13 + 0.065 * Math.sin(spin * 2)
       : state.piece
         ? 0.18
         : 0.41;
+    if (hero) {
+      const gap = 0.78 + progress * 0.45 + 0.075 * Math.cos(spin * 3);
+      slabs.forEach((slab, i) => {
+        slab.position.z = (1 - i) * gap;
+      });
+      light.position.x = -3 + 2 * Math.sin(spin * 1.4);
+    }
     const width = root.clientWidth,
       height = root.clientHeight;
     camera.aspect = width / height;
     const goal =
-      (hero ? 9.7 : state.zoom ? 5.3 : 8.3) / Math.min(1, camera.aspect);
+      (hero ? 10.3 : state.zoom ? 5.3 : 9.1) / Math.min(1, camera.aspect);
     distance =
       state.paused || !root.classList.contains("ready")
         ? goal
         : distance + (goal - distance) * 0.15;
-    camera.position.z = distance - (moving ? state.scroll * 0.8 : 0);
+    camera.position.z = distance - progress * 0.7;
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
     root.classList.add("ready");
@@ -148,10 +165,33 @@ export async function start(root, state) {
   observer.observe(root);
   new ResizeObserver(resize).observe(root);
   document.addEventListener("visibilitychange", refresh);
-  root.addEventListener("pointermove", (e) => {
-    if (state.paused) return;
-    pointer.x = e.offsetX / root.clientWidth - 0.5;
-    pointer.y = e.offsetY / root.clientHeight - 0.5;
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, angle: manual };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (drag?.id === e.pointerId) {
+      manual =
+        drag.angle + ((e.clientX - drag.x) * Math.PI * 2) / root.clientWidth;
+      refresh();
+    } else if (hero && !state.paused && e.pointerType === "mouse") {
+      pointerY = e.offsetY / root.clientHeight - 0.5;
+    }
+  });
+  canvas.addEventListener("lostpointercapture", (e) => {
+    if (drag?.id !== e.pointerId) return;
+    drag = null;
+    resumeAt = performance.now() + 2200;
+  });
+  canvas.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight", "Home"].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key === "Home") {
+      manual = spin = pointerY = 0;
+    } else manual += ((e.key === "ArrowLeft" ? -1 : 1) * Math.PI) / 8;
+    resumeAt = performance.now() + 2500;
+    refresh();
   });
   renderer.domElement.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
@@ -167,6 +207,7 @@ export async function start(root, state) {
     lost = true;
     scene.traverse((o) => o.geometry?.dispose());
     Object.values(maps).forEach((m) => m.dispose());
+    dark?.dispose();
     [rock, wood, brass, target, renderer].forEach((o) => o.dispose());
   });
   return async () => {

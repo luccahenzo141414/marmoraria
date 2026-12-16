@@ -69,10 +69,25 @@ const loader = new IntersectionObserver(
   { rootMargin: "250px" },
 );
 all(".stage").forEach((el) => loader.observe(el));
+const storyPhotos = all(".story-image img");
+const chapters = all(".steps article");
+function updateStory() {
+  const chapter = chapters.findLastIndex(
+    (el) => el.getBoundingClientRect().top < innerHeight * 0.54,
+  );
+  const index = Math.max(0, chapter);
+  storyPhotos.forEach((image, i) =>
+    image.classList.toggle("current", i === index),
+  );
+  chapters.forEach((el, i) => el.classList.toggle("current", i === index));
+}
+updateStory();
+window.addEventListener("scroll", updateStory, { passive: true });
+window.addEventListener("resize", updateStory);
 let motion;
 function animate() {
   motion?.revert();
-  state.scroll = 0;
+  if (!state.paused) state.scroll = 0;
   $("#motion").hidden = reduced.matches;
   $("#motion").textContent = state.paused
     ? "Ativar movimento"
@@ -89,15 +104,20 @@ function animate() {
       onUpdate: (t) => (state.scroll = t.progress),
     });
     gsap.fromTo(
+      ".copy h1",
+      { y: 18, clipPath: "inset(0 0 20% 0)" },
+      { y: 0, clipPath: "inset(0 0 -10% 0)", duration: 1, ease: "power3.out" },
+    );
+    gsap.fromTo(
       ".story-image img",
-      { scale: 1.43, filter: "brightness(.65)" },
+      { scale: 1.18 },
       {
         scale: 1,
-        filter: "brightness(1)",
+        ease: "none",
         scrollTrigger: {
           trigger: "#pedra",
-          start: "top 80%",
-          end: "bottom 80%",
+          start: "top bottom",
+          end: "bottom top",
           scrub: true,
         },
       },
@@ -123,16 +143,15 @@ reduced.onchange = () => {
 animate();
 const quote = $("#quote");
 function configure() {
-  const name = state.material === "granito" ? "granito" : "mármore";
+  const selected = $('.choices [data-material="' + state.material + '"]');
+  const title = selected.textContent.trim();
+  const name = title.toLowerCase();
   const view = state.piece ? "peca" : "ilha";
   const img = $("#model img");
   img.src = "/" + view + "-" + state.material + ".webp";
   img.alt = "Simulação de " + (state.piece ? "peça" : "ilha") + " em " + name;
   $("#model").classList.toggle("near", state.zoom);
-  $("#detail").textContent =
-    name === "granito"
-      ? "Granito · Fundo escuro com grãos claros."
-      : "Mármore · Fundo claro com veios em cinza.";
+  $("#detail").textContent = title + " · " + selected.dataset.description;
   for (const el of all("[data-material]"))
     el.setAttribute(
       "aria-pressed",
@@ -171,11 +190,30 @@ configure();
 const gallery = $(".gallery"),
   photos = all(".gallery a"),
   dialog = $("dialog");
+const thumbnails = document.createElement("div");
+thumbnails.className = "thumbnails";
+const previews = photos.map((a, index) => {
+  const button = document.createElement("button");
+  button.setAttribute(
+    "aria-label",
+    "Ver " + a.querySelector("span").textContent,
+  );
+  const thumb = a.querySelector("img").cloneNode();
+  thumb.alt = "";
+  button.append(thumb);
+  button.onclick = () => show(index);
+  thumbnails.append(button);
+  return button;
+});
+gallery.nextElementSibling.after(thumbnails);
 let current = 0;
 function show(index) {
   current = (index + photos.length) % photos.length;
   photos.forEach((a, i) => (a.hidden = i !== current));
   const active = photos[current];
+  previews.forEach((b, i) =>
+    b.setAttribute("aria-pressed", String(i === current)),
+  );
   const caption =
     current +
     1 +
@@ -189,8 +227,14 @@ function show(index) {
   if (!state.paused)
     gsap.fromTo(
       dialog.open ? $("dialog img") : active,
-      { opacity: 0.5, x: 12 },
-      { opacity: 1, x: 0, duration: 0.36 },
+      { opacity: 0.65, clipPath: "inset(0 7% 0 0)" },
+      {
+        opacity: 1,
+        clipPath: "inset(0 0% 0 0)",
+        duration: 0.55,
+        ease: "power3.out",
+        overwrite: true,
+      },
     );
 }
 gallery.classList.add("enhanced");

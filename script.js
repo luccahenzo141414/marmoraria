@@ -72,7 +72,7 @@ all(".stage").forEach((el) => loader.observe(el));
 const story = $("#pedra"),
   panel = $(".journey"),
   frame = $(".process");
-const buttons = all(".timeline button"),
+const buttons = all(".track button"),
   stages = all(".chapter");
 const stops = [0, 0.39, 0.62, 1];
 let renderJourney,
@@ -93,7 +93,7 @@ function chapter(index) {
 }
 function readStory() {
   frameId = 0;
-  if (state.paused) return;
+  if (!story.classList.contains("scrub")) return;
   const rect = story.getBoundingClientRect();
   if (rect.top > innerHeight + 360 || rect.bottom < -360) return;
   const range = rect.height - panel.offsetHeight;
@@ -119,9 +119,10 @@ function readStory() {
 function queueStory() {
   if (!frameId) frameId = requestAnimationFrame(readStory);
 }
-function setStoryMode() {
-  story.classList.toggle("scrub", !state.paused);
-  if (state.paused) {
+function setStoryMode(scrub = !state.paused) {
+  story.classList.toggle("scrub", scrub);
+  $("#story-motion").textContent = scrub ? "Pausar" : "Ativar animação";
+  if (!scrub) {
     chapter(Math.max(0, active));
     story.style.setProperty("--progress", stops[active]);
   } else queueStory();
@@ -129,7 +130,7 @@ function setStoryMode() {
 buttons.forEach(
   (button, i) =>
     (button.onclick = () => {
-      if (state.paused) {
+      if (!story.classList.contains("scrub")) {
         chapter(i);
         story.style.setProperty("--progress", stops[i]);
         return;
@@ -145,6 +146,13 @@ buttons.forEach(
       });
     }),
 );
+// This opt-in affects only the scroll scene, even with system motion reduction.
+$("#story-motion").onclick = () => {
+  const enable = !story.classList.contains("scrub");
+  setStoryMode(enable);
+  story.scrollIntoView({ behavior: "instant", block: "start" });
+  ScrollTrigger.refresh();
+};
 $(".timeline").hidden = false;
 window.addEventListener("scroll", queueStory, { passive: true });
 window.addEventListener("resize", queueStory);

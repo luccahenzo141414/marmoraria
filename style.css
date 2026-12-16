@@ -743,7 +743,6 @@ html:has(.paused) {
 }
 .process canvas,
 .scrub .live img,
-.scrub .tap,
 .wheel {
   display: none;
 }
@@ -882,5 +881,47 @@ html:has(.paused) {
   .track button {
     padding: 0;
     font-size: 0.78rem;
+  }
+}
+
+#story-motion {
+  border: 1px solid currentColor;
+  padding: 0 1.1rem;
+  color: white;
+  background: var(--blue);
+  font-weight: 600;
+}
+.scrub #story-motion {
+  border: none;
+  background: none;
+  color: inherit;
+  font-weight: 500;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#story-motion:before {
+  content: "▶";
+  display: inline-block;
+  margin-right: 0.6em;
+  font-size: 0.8em;
+}
+.scrub #story-motion:before {
+  display: none;
+}
+@media (max-width: 520px) {
+  .scrub .guidance {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 0.3rem;
+    margin-bottom: 0.65rem;
+  }
+  .scrub .wheel {
+    grid-column: 1/-1;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .guidance {
+    margin-bottom: 0;
   }
 }

@@ -24,7 +24,7 @@ Build e ESLint passaram. Chrome com Playwright e WebGL por software carregou os 
 
 ## Da pedra à bancada
 
-A seção #pedra substitui a sequência de fotos por uma transformação reversível. Role nos dois sentidos ou escolha Bloco, Corte, Polimento e Cozinha. O atalho para o simulador permite pular a cena. Com movimento reduzido ou pausado as etapas são manuais. Sem WebGL 2 ou com economia de dados, as quatro imagens public/etapa-*.webp representam os mesmos estados e dispensam o renderizador desta seção.
+A seção #pedra substitui a sequência de fotos por uma transformação reversível. Role nos dois sentidos ou escolha Bloco, Corte, Polimento e Cozinha. O atalho para o simulador permite pular a cena. Com movimento reduzido ou pausado as etapas são manuais. O botão Ativar animação permite ativar apenas a rolagem desta cena. Sem WebGL 2 ou com economia de dados, as quatro imagens public/etapa-*.webp representam os mesmos estados e dispensam o renderizador desta seção.
 
 - spline-kitchen.js descreve a composição criada no Spline, as dimensões em centímetros, o perfil do vaso criado no Higgsfield e a deformação do bloco. O tampo tem uma malha contínua durante todo o percurso. Trata-se de uma visualização artística.
 - journey.js reproduz a composição em Three.js com a fotografia de mármore escuro de Thomas Quine creditada no rodapé. O navegador carrega o módulo perto da seção e desenha quando a posição ou a área disponível muda. A página funciona sem chamar serviços dos editores.

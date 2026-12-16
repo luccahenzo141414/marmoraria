@@ -631,10 +631,6 @@ html:has(.paused) {
 .thumbnails [aria-pressed="true"] img {
   opacity: 1;
 }
-.credits {
-  margin-top: 1rem;
-  font-size: 0.8rem;
-}
 @media (max-width: 800px) {
   #stone {
     margin-bottom: 1rem;
